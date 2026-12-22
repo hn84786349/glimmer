@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="微光水族箱">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="style.css?v=771b592c">
+<link rel="stylesheet" href="style.css?v=3b257c9c">
 </head>
 <body>
 <canvas id="tank" aria-label="水族箱"></canvas>
@@ -20,21 +20,24 @@
     <div class="pill" id="capP"></div>
     <div class="pill" id="cleanP" hidden></div>
     <span class="gap"></span>
-    <button class="round" data-act="photo" aria-label="拍照"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-    <button class="round" data-act="open" data-p="set" aria-label="設定"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
+    <button class="round" id="watchB" data-act="watch" aria-label="欣賞模式" title="欣賞模式"><svg viewBox="0 0 24 24"><path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="round" data-act="photo" aria-label="拍照" title="拍照"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <button class="round" data-act="open" data-p="set" aria-label="設定" title="設定"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
   </header>
   <button id="swap" data-act="swap"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>去後場</span></button>
   <div id="cam">
-    <button class="round" data-act="camL" aria-label="向左轉"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.500 10a8 8 0 1 1-.500 4"/></svg></button>
-    <button class="round" data-act="camR" aria-label="向右轉"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.500 10a8 8 0 1 0 .500 4"/></svg></button>
-    <button class="round" data-act="camHome" aria-label="看全景"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="round" id="editB" data-act="edit" aria-label="搬動位置" title="搬動位置"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8"/></svg></button>
+    <button class="round" data-act="camL" aria-label="向左轉" title="向左轉"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.500 10a8 8 0 1 1-.500 4"/></svg></button>
+    <button class="round" data-act="camR" aria-label="向右轉" title="向右轉"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.500 10a8 8 0 1 0 .500 4"/></svg></button>
+    <button class="round" data-act="camHome" aria-label="看全景" title="看全景"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
   <button id="quest" data-act="quest"></button>
   <div id="card" hidden></div>
   <nav id="dock">
     <button class="hl" data-act="open" data-p="tanks"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M8 14h.01M13 12.500l4 2-4 2z"/></svg>展示缸</button>
-    <button class="hl" data-act="open" data-p="build"><svg viewBox="0 0 24 24"><path d="M12 8v8M8 12h8M3 3h18v18H3z"/></svg>擴建</button>
+    <button class="hl" data-act="open" data-p="build"><svg viewBox="0 0 24 24"><path d="M12 8v8M8 12h8M3 3h18v18H3z"/></svg>布置</button>
     <button class="hl" data-act="open" data-p="staff"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>員工</button>
+    <button class="hl" data-act="open" data-p="guest"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.600 3.500 5.500"/></svg>遊客<em id="vDot" hidden></em></button>
     <button class="bk" data-act="open" data-p="fish"><svg viewBox="0 0 24 24"><path d="M3 7l4 5-4 5c6 0 6 1 10 1 5 0 8-4 9-6-1-2-4-6-9-6-4 0-4 1-10 1z"/><circle cx="16.500" cy="10.500" r=".8"/></svg>魚群</button>
     <button class="bk" data-act="open" data-p="breed"><svg viewBox="0 0 24 24"><path d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3.500-2 6.500-9 11.500z"/></svg>配對</button>
     <button class="bk" data-act="open" data-p="shop"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6c0 3-4 3-4.500 0-.5 3-4 3-4.500 0-.5 3-4 3-4.500 0C7 13 3 13 3 10zM10 20v-5h4v5"/></svg>商店</button>
@@ -49,6 +52,6 @@
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
 <noscript>這個遊戲需要開啟 JavaScript 才能玩。</noscript>
 <script src="vendor/three.min.js"></script>
-<script src="game.js?v=012ff174"></script>
+<script src="game.js?v=99f1b37e"></script>
 </body>
 </html>
