@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="微光水族館">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="style.css?v=4f3f2caf">
+<link rel="stylesheet" href="style.css?v=d8a5d63b">
 </head>
 <body>
 <canvas id="tank" aria-label="水族箱"></canvas>
@@ -27,6 +27,7 @@
   </header>
   <button id="swap" data-act="swap"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>去後場</span></button>
   <div id="cam">
+    <button class="round lab" id="deepB" data-act="deepIn" title="深海研究站" hidden><svg viewBox="0 0 24 24"><path d="M3 14c0-3 3-5 7-5h4c4 0 7 2 7 5s-3 5-7 5h-4c-4 0-7-2-7-5zM10 9V5h4v4M14 5h3"/><circle cx="16" cy="14" r="1.600"/><circle cx="10.500" cy="14" r="1.200"/></svg><span>深海</span><em hidden></em></button>
     <button class="round lab" id="editB" data-act="edit" title="布置"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8"/></svg><span class="hh">布置</span><span class="bb">造景</span></button>
     <button class="round" data-act="camL" aria-label="向左轉" title="向左轉"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.500 10a8 8 0 1 1-.500 4"/></svg></button>
     <button class="round" data-act="camR" aria-label="向右轉" title="向右轉"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.500 10a8 8 0 1 0 .500 4"/></svg></button>
@@ -56,6 +57,6 @@
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
 <noscript>這個遊戲需要開啟 JavaScript 才能玩。</noscript>
 <script src="vendor/three.min.js"></script>
-<script src="game.js?v=26565751"></script>
+<script src="game.js?v=95785ec5"></script>
 </body>
 </html>
